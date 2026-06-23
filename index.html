@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Raksha Shakti University</title>
+    <!-- FontAwesome Links for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #f37023;
+            --dark-blue: #002147;
+            --light-bg: #f8f9fa;
+            --text-color: #333;
+            --brand-brown: #8b3e00;
+            --footer-bg: #1f1105; /* डार्क ब्राउन थीम इमेज के अनुसार */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: var(--text-color);
+        }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            background-color: #fff;
+            padding: 8px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .top-left a {
+            color: #555;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        
+        .top-left a i {
+            color: var(--primary-orange);
+            margin-right: 5px;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-right a {
+            color: #333;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .top-right a:hover {
+            color: var(--primary-orange);
+        }
+
+        .apply-btn {
+            background-color: var(--primary-orange);
+            color: white !important;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* --- MAIN HEADER --- */
+        header {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            color: #b71c1c;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            color: var(--dark-blue);
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+            transition: .3s;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-orange);
+            border-bottom: 2px solid var(--primary-orange);
+        }
+
+        .login-nav-btn {
+            border: 1px solid #ccc;
+            padding: 6px 18px;
+            border-radius: 4px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 550px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('jrsu pic.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-orange {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-orange:hover { background-color: #d65d18; }
+        .btn-outline:hover { background: white; color: #333; }
+
+        /* --- UPDATES WIDGET --- */
+        .updates-widget {
+            position: absolute;
+            right: 50px;
+            top: 15%;
+            width: 350px;
+            background: rgba(0, 33, 71, 0.9);
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .update-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .update-item:last-child {
+            border: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .update-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .update-link:hover { color: var(--primary-orange); }
+
+        .update-date {
+            font-size: 11px;
+            color: #bbb;
+            margin-top: 5px;
+        }
+
+        .badge-new {
+            background: var(--primary-orange);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .view-all-notices {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- FLOATING STATS COUNTER --- */
+        .stats-container {
+            max-width: 1300px;
+            margin: -60px auto 0 auto;
+            position: relative;
+            z-index: 10;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 20px 10px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .stat-card {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border-right: 1px solid #eee;
+            padding: 10px;
+        }
+
+        .stat-card:last-child { border-right: none; }
+
+        .stat-icon {
+            background: #fff5ee;
+            color: var(--primary-orange);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: var(--dark-blue);
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .stat-info p {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        /* --- UNIVERSITY LEADERSHIP SECTION --- */
+        .leadership-section {
+            padding: 30px 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .leadership-title {
+            font-size: 36px;
+            color: var(--brand-brown);
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .leaders-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .leader-card {
+            background: white;
+            width: 340px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .leader-card:hover { transform: translateY(-5px); }
+
+        .image-wrapper {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #e6d4a4;
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-name {
+            font-size: 17px;
+            color: #4a2700;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .leader-designation {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .msg-btn {
+            background-color: var(--brand-brown);
+            color: white;
+            text-decoration: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .msg-btn:hover { background-color: #6e3100; }
+
+        /* --- WHY CHOOSE JRSU --- */
+        .why-choose {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 80px 50px 60px 50px;
+            text-align: center;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .section-divider span {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .section-divider::before, .section-divider::after {
+            content: "";
+            height: 1px;
+            width: 80px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: left;
+            display: flex;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            color: #ffb000;
+            font-size: 24px;
+            margin-top: 3px;
+        }
+
+        .feature-text h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* --- NEW: UPGRADED FOOTER SECTION (As per Image) --- */
+        footer {
+            background: linear-gradient(rgba(31, 17, 5, 0.92), rgba(31, 17, 5, 0.95)), url('jrsu pic.jpg') no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            padding: 60px 50px 40px 50px;
+            position: relative;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1.3fr;
+            gap: 40px;
+        }
+
+        .footer-logo-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-logo-img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .footer-moto {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-contact-icon {
+            background-color: #fca224;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+            position: relative;
+        }
+
+        /* ऑरेंज छोटी अंडरलाइन */
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 3px;
+            background-color: #fca224;
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .footer-links-list li {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .footer-links-list li a {
+            color: #ccc;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .footer-links-list li a:hover {
+            color: #fca224;
+            transform: translateX(3px);
+        }
+
+        .footer-links-list li a i {
+            color: #fca224;
+            font-size: 10px;
+        }
+
+        /* न्यूज़लेटर पार्ट */
+        .newsletter-desc {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #fff;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #fca224;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #e58f13;
+        }
+
+        /* स्क्रॉल टू टॉप फ्लोटिंग बटन */
+        .scroll-top-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            background-color: #fca224;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .scroll-top-btn:hover {
+            background-color: #e58f13;
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .stats-container { grid-template-columns: repeat(3, 1fr); margin-top: 20px; border-radius: 20px;}
+            .stat-card:nth-child(3) { border-right: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .updates-widget { position: static; width: 100%; margin-top: 30px; }
+            .hero { height: auto; padding: 50px 20px; flex-direction: column; align-items: flex-start;}
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            header { flex-direction: column; gap: 15px; padding: 15px; text-align: center;}
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+            .hero-content h2 { font-size: 32px; }
+            .stats-container { grid-template-columns: 1fr; }
+            .stat-card { border-right: none; border-bottom: 1px solid #eee; padding: 15px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .leaders-grid { gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .scroll-top-btn { right: 20px; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP INFORMATION BAR -->
+    <div class="top-bar">
+        <div class="top-left">
+            <a href="mailto:info@jrsu.ac.in"><i class="fa-solid fa-envelope"></i> info@jrsu.ac.in</a>
+            <a href="tel:0651-XXXXXXX"><i class="fa-solid fa-phone"></i> 0651-XXXXXXX</a>
+        </div>
+        <div class="top-right">
+            <a href="#">Students</a>
+            <a href="#">Faculty</a>
+            <a href="#">Alumni</a>
+            <a href="#">IQAC</a>
+            <a href="#">Career</a>
+            <a href="#" class="apply-btn">Apply Online <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="Jharkhand_Raksha_Shakti_University_logo.png" class="logo-img" alt="JRSU Logo">
+            <div class="logo-text">
+                <h1>झारखंड रक्षा शक्ति विश्वविद्यालय</h1>
+                <p>Jharkhand Raksha Shakti University, Ranchi</p>
+                <span>विद्या से शौर्य, शौर्य से राष्ट्र</span>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="academics.html">Academics</a></li>
+                <li><a href="administration.html">Administration</a></li>
+                <li><a href="examination.html">Examination</a></li>
+                <li><a href="notice.html">Notice</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-nav-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION WITH BACKGROUND IMAGE -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to<br>Jharkhand Raksha Shakti University</h2>
+            <p>Empowering minds, building courage, and shaping the leaders of tomorrow.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-orange">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="btn-outline">About University <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: IMPORTANT UPDATES WIDGET -->
+        <div class="updates-widget">
+            <div class="widget-title">
+                <i class="fa-solid fa-bullhorn"></i> Important Updates
+            </div>
+            <div class="update-item">
+                <a href="#" class="update-link">Admissions Open 2024-25 <span class="badge-new">New</span></a>
+                <div class="update-date">May 10, 2024</div>
+            </div>
+            <div class="update-item">
+                <a href="#" class="update-link">Examination Schedule Released</a>
+                <div class="update-date">May 08, 2024</div>
+            </div>
+            <div class="update-item">
+                <a href="#" class="update-link">National Seminar on Defence & Security</a>
+                <div class="update-date">May 05, 2024</div>
+            </div>
+            <a href="#" class="view-all-notices">View All Notices <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- FLOATING STATS GRID -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="stat-info">
+                <h3>25+</h3>
+                <p>Academic Programs<br><small>UG, PG & Diploma</small></p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info">
+                <h3>5000+</h3>
+                <p>Students<br><small>From across India</small></p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <div class="stat-info">
+                <h3>200+</h3>
+                <p>Experienced Faculty<br><small>Dedicated Educators</small></p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-school"></i></div>
+            <div class="stat-info">
+                <h3>25 Acres</h3>
+                <p>Green Campus<br><small>Modern Infrastructure</small></p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="stat-info">
+                <h3>NCC & NSS</h3>
+                <p>Building Discipline<br><small>Serving Society</small></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSITY LEADERSHIP SECTION -->
+    <section class="leadership-section">
+        <h2 class="leadership-title">University Leadership</h2>
+        <div class="leaders-grid">
+            
+            <!-- Card 1: Chancellor -->
+            <div class="leader-card">
+                <div class="image-wrapper">
+                    <img src="g.o.j.jpg" alt="Shri Santosh Kumar Gangwar">
+                </div>
+                <div class="leader-name">Shri Santosh Kumar Gangwar</div>
+                <div class="leader-designation">Chancellor</div>
+                <a href="#" class="msg-btn">View Message</a>
+            </div>
+
+            <!-- Card 2: Vice Chancellor -->
+            <div class="leader-card">
+                <div class="image-wrapper">
+                    <img src="ias.png" alt="Shri Rahul Kumar Purwar, IAS">
+                </div>
+                <div class="leader-name">Shri Rahul Kumar Purwar, IAS</div>
+                <div class="leader-designation">Vice Chancellor (Incharge)</div>
+                <a href="#" class="msg-btn">View Message</a>
+            </div>
+
+            <!-- Card 3: Registrar -->
+            <div class="leader-card">
+                <div class="image-wrapper">
+                    <img src="Dr.HemendraKr.Bhagat.jpg" alt="Dr. Hemendra Kumar Bhagat">
+                </div>
+                <div class="leader-name">Dr. Hemendra Kumar Bhagat</div>
+                <div class="leader-designation">Registrar In-Charge</div>
+                <a href="#" class="msg-btn">View Message</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE JRSU SECTION -->
+    <section class="why-choose">
+        <div class="section-divider">
+            <span>Why Choose JRSU?</span>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                <div class="feature-text">
+                    <h4>Quality Education</h4>
+                    <p>Industry-aligned curriculum designed for real world challenges.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="feature-text">
+                    <h4>Holistic Development</h4>
+                    <p>Fostering sports, cultural activities, and strong leadership traits.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="feature-text">
+                    <h4>Career Opportunities</h4>
+                    <p>Excellent track record of meaningful placements and internships.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="feature-text">
+                    <h4>Research & Innovation</h4>
+                    <p>Driving knowledge forward with dedicated research hubs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPGRADED FOOTER SECTION (As per newly provided image) -->
+    <footer>
+        <div class="footer-grid">
+            
+            <!-- Left Moto & Contacts -->
+            <div class="footer-logo-section">
+                <img src="Jharkhand_Raksha_Shakti_University_logo.png" class="footer-logo-img" alt="Logo">
+                <div class="footer-moto">ज्ञानं विज्ञान सहितं</div>
+                
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="footer-contact-text">0651-2285847/48</div>
+                </div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="footer-contact-text">Meur's Road ( SKIPA Premises ), Ranchi-834008</div>
+                </div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="footer-contact-text">jharkhandrsu@gmail.com</div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> FAQ's</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Testimonials</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Privacy policy</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Update News</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Chancellor Portal</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Department of Higher & Technical Education</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> UGC Samadhaan</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Campus -->
+            <div class="footer-column">
+                <h3>Our Campus</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Campus Safety</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Student Activities</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Academic Department</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Planning & Administration</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Office of The Chancellor</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Add Tender</a></li>
+                    <li><a href="#"><i class="fa-solid fa-caret-right"></i> Facility Services</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p class="newsletter-desc">Subscribe Our Newsletter To Get Latest Update And News</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="subscribe-btn">Subscribe Now <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Scroll To Top Floating Arrow Button -->
+        <a href="#" class="scroll-top-btn"><i class="fa-solid fa-arrow-up"></i></a>
+    </footer>
+
+</body>
+</html>
